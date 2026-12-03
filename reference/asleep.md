@@ -138,8 +138,8 @@ asleep_check_result = function() {
 #> Data shape for times: (480,)
 #> Data shape for nonwear: (480,)
 #> Detecting sleep windows
-#> args$outdir/tmp/Rtmpth0yNn/file1d7541fdcc61
-#> ssl_sleep_path: /tmp/Rtmpth0yNn/file1d7541fdcc61/ssl_sleep.npy, exists:FALSE
+#> args$outdir/tmp/Rtmpk6oJS9/file1c05199278fa
+#> ssl_sleep_path: /tmp/Rtmpk6oJS9/file1c05199278fa/ssl_sleep.npy, exists:FALSE
 #> data2model
 #> array([[[-0.704     , -0.72079488, -0.66515385, ..., -0.69130774,
 #>          -0.69115383, -0.6903333 ],
@@ -240,15 +240,15 @@ asleep_check_result = function() {
 #>        False, False, False, False, False, False, False, False, False,
 #>        False, False, False])
 #> Running SleepNet
-#> SleepNet outdir: /tmp/Rtmpth0yNn/file1d7541fdcc61
-#> Upstream ssl model path: /home/runner/.cache/R/reticulate/uv/cache/archive-v0/F5MNwRgM2UepX4TX/lib/python3.8/site-packages/asleep/ssl.joblib.lzma, exists: TRUE
+#> SleepNet outdir: /tmp/Rtmpk6oJS9/file1c05199278fa
+#> Upstream ssl model path: /home/runner/.cache/R/reticulate/uv/cache/archive-v0/OJYALJh2AC1WkqWL/lib/python3.8/site-packages/asleep/ssl.joblib.lzma, exists: TRUE
 #> SleepNet weight URL: https://github.com/OxWearables/asleep/releases/download/0.4.9/sleepnet_apr_16_2024.mdl
-#> SleepNet artifact ssl_sleep: /tmp/Rtmpth0yNn/file1d7541fdcc61/ssl_sleep.npy, exists: TRUE
-#> SleepNet artifact y_pred: /tmp/Rtmpth0yNn/file1d7541fdcc61/y_pred.npy, exists: FALSE
-#> SleepNet artifact pred_prob: /tmp/Rtmpth0yNn/file1d7541fdcc61/pred_prob.npy, exists: FALSE
-#> SleepNet artifact x_npy: /tmp/Rtmpth0yNn/file1d7541fdcc61/X.npy, exists: TRUE
-#> SleepNet artifact x_npy_gz: /tmp/Rtmpth0yNn/file1d7541fdcc61/X.npy.gz, exists: FALSE
-#> SleepNet artifact npid: /tmp/Rtmpth0yNn/file1d7541fdcc61/npid.npy, exists: TRUE
+#> SleepNet artifact ssl_sleep: /tmp/Rtmpk6oJS9/file1c05199278fa/ssl_sleep.npy, exists: TRUE
+#> SleepNet artifact y_pred: /tmp/Rtmpk6oJS9/file1c05199278fa/y_pred.npy, exists: FALSE
+#> SleepNet artifact pred_prob: /tmp/Rtmpk6oJS9/file1c05199278fa/pred_prob.npy, exists: FALSE
+#> SleepNet artifact x_npy: /tmp/Rtmpk6oJS9/file1c05199278fa/X.npy, exists: TRUE
+#> SleepNet artifact x_npy_gz: /tmp/Rtmpk6oJS9/file1c05199278fa/X.npy.gz, exists: FALSE
+#> SleepNet artifact npid: /tmp/Rtmpk6oJS9/file1c05199278fa/npid.npy, exists: TRUE
 #> Mapping SleepNet predictions back to original time series
 #> Generating predictions dataframe
 #> Generating sleep block df and indicate the longest block per day

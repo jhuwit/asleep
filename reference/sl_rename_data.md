@@ -7,7 +7,7 @@ Rename data for `asleep`
 ``` r
 sl_rename_data(data)
 
-sl_write_csv(data, path = tempfile(fileext = ".csv"))
+sl_write_csv(data, path = tempfile(fileext = ".csv"), chunk_size = 1e+06)
 ```
 
 ## Arguments
@@ -19,6 +19,12 @@ sl_write_csv(data, path = tempfile(fileext = ".csv"))
 - path:
 
   path to the CSV output file
+
+- chunk_size:
+
+  number of rows formatted and written at a time, which bounds the
+  memory used for long recordings. The file is the same for any
+  `chunk_size`.
 
 ## Value
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">asleep</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,8 +33,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="asleep-development-version">asleep (development version)<a class="anchor" aria-label="anchor" href="#asleep-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.4.1" id="asleep-041">asleep 0.4.1<a class="anchor" aria-label="anchor" href="#asleep-041"></a></h2>
 <ul><li>
+<code><a href="../reference/sl_rename_data.html">sl_write_csv()</a></code> formats times about five times faster with much less memory, and writes the CSV in chunks (<code>chunk_size</code>, default 1e6 rows), so writing a data frame for <code><a href="../reference/asleep.html">asleep()</a></code> no longer needs a full character copy of every time. The file written is identical to before.</li>
+<li>
 <code><a href="../reference/py_require_asleep.html">py_require_asleep()</a></code> (run when the package loads) now installs the <code>asleep</code> Python module from GitHub at commit <code>d53f551</code>, which filters CSV input at 15 Hz like device files (OxWearables/asleep#81). Before, a data frame or CSV gave different sleep estimates than the same recording as a device file. The fix is not yet on PyPI; installing it needs <code>git</code>.</li>
 <li>
 <code><a href="../reference/py_require_asleep.html">py_require_asleep()</a></code> has a <code>python_version</code> argument, which defaults to the <code>ASLEEP_PYTHON_VERSION</code> environment variable, or 3.8. Python 3.8 to 3.10 work; <code>asleep</code>’s dependencies do not install on 3.11 or later.</li>
