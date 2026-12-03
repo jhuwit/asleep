@@ -43,7 +43,7 @@ testthat::test_that(".onLoad declares Python requirements through reticulate", {
 
   testthat::expect_true(out)
   testthat::expect_equal(
-    calls$packages,
+    calls$packages[1:5],
     c(
       "asleep @ git+https://github.com/OxWearables/asleep@d53f5510608ca41a0fdee09b828f39508e8f68f8",
       "argparse", "numpy<2", "pandas", "importlib"
@@ -72,6 +72,16 @@ testthat::test_that("py_require_asleep takes the Python version from the environ
 
   py_require_asleep(python_version = "3.10")
   testthat::expect_equal(calls$python_version, "3.10")
+})
+
+testthat::test_that("torch is pinned only on Windows with Python 3.9 or later", {
+  pinned = c("torch==2.8.0", "torchvision==0.23.0")
+  has_pin = function(...) all(pinned %in% asleep:::asleep_python_packages(...))
+  testthat::expect_false(has_pin("3.8", os_type = "windows"))
+  testthat::expect_true(has_pin("3.9", os_type = "windows"))
+  testthat::expect_true(has_pin("3.10", os_type = "windows"))
+  testthat::expect_false(has_pin("3.10", os_type = "unix"))
+  testthat::expect_false(has_pin(">=3.9", os_type = "windows"))
 })
 
 testthat::test_that("module version helpers report installed packages", {

@@ -10,6 +10,8 @@
   work; `asleep`'s dependencies do not install on 3.11 or later.
 * `numpy` is now required to be below 2: on Python 3.9 and 3.10, `numpy` 2
   broke `asleep` with "numpy.dtype size changed".
+* On Windows with Python 3.9 or later, `torch` is pinned to 2.8.0 (and
+  `torchvision` to 0.23.0), as newer `torch` releases failed to load there.
 
 # asleep 0.4.0
 

@@ -14,7 +14,9 @@ py_require_asleep(
 \code{ASLEEP_PYTHON_VERSION} environment variable, or \code{"3.8"} if it is not set.
 \code{asleep} works on Python 3.8 to 3.10; its dependencies do not install on
 Python 3.11 or later.  \code{numpy} is kept below 2, as the compiled dependencies
-\code{asleep} gets on Python 3.9 and 3.10 do not work with \code{numpy} 2.}
+\code{asleep} gets on Python 3.9 and 3.10 do not work with \code{numpy} 2.  On
+Windows with Python 3.9 or later, \code{torch} is pinned to 2.8.0, as newer
+releases can fail to load.}
 
 \item{...}{further arguments to pass to \code{\link[reticulate:py_require]{reticulate::py_require()}}}
 }

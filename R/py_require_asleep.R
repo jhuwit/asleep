@@ -7,6 +7,25 @@ asleep_requirement = function(sha = asleep_sha) {
   paste0("asleep @ git+https://github.com/OxWearables/asleep@", sha)
 }
 
+asleep_python_packages = function(python_version = "3.8",
+                                  os_type = .Platform$OS.type) {
+  packages = c(
+    asleep_requirement(),
+    "argparse", "numpy<2", "pandas", "importlib"
+  )
+  # On Windows, newer torch releases can fail to load c10.dll (seen on the
+  # GitHub Actions windows-latest image), so pin the pair actinet uses.  Python
+  # 3.8 gets torch 2.4.1 at most, which works, and has no torch 2.8.0 wheel.
+  version = suppressWarnings(
+    numeric_version(python_version, strict = FALSE)
+  )
+  if (identical(os_type, "windows") && !is.na(version) &&
+      version >= "3.9") {
+    packages = c(packages, "torch==2.8.0", "torchvision==0.23.0")
+  }
+  packages
+}
+
 #' Command for `py_require` for `asleep`
 #'
 #' Declares the Python requirements for `asleep`.  The `asleep` module is
@@ -17,7 +36,9 @@ asleep_requirement = function(sha = asleep_sha) {
 #' `ASLEEP_PYTHON_VERSION` environment variable, or `"3.8"` if it is not set.
 #' `asleep` works on Python 3.8 to 3.10; its dependencies do not install on
 #' Python 3.11 or later.  `numpy` is kept below 2, as the compiled dependencies
-#' `asleep` gets on Python 3.9 and 3.10 do not work with `numpy` 2.
+#' `asleep` gets on Python 3.9 and 3.10 do not work with `numpy` 2.  On
+#' Windows with Python 3.9 or later, `torch` is pinned to 2.8.0, as newer
+#' releases can fail to load.
 #' @param ... further arguments to pass to [reticulate::py_require()]
 #'
 #' @returns A logical value indicating whether the package is available.
@@ -29,10 +50,7 @@ py_require_asleep = function(
     python_version = "3.8"
   }
   reticulate::py_require(
-    c(
-      asleep_requirement(),
-      "argparse", "numpy<2", "pandas", "importlib"
-    ),
+    asleep_python_packages(python_version),
     python_version = python_version,
     ...)
 }
