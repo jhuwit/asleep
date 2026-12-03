@@ -11,7 +11,12 @@ asleep_python_packages = function(python_version = "3.8",
                                   os_type = .Platform$OS.type) {
   packages = c(
     asleep_requirement(),
-    "argparse", "numpy<2", "pandas", "importlib"
+    "argparse", "numpy<2", "pandas", "importlib",
+    # asleep does not bound these; without the floors uv can fall back to old
+    # releases (e.g. actipy 1.1.0, whose calibration fails on Windows with a
+    # PermissionError on its temporary file, and stepcount 1.3.0, which needs
+    # hmmlearn 0.2.7, which does not build on Python 3.11)
+    "actipy>=3.8", "stepcount>=3.20"
   )
   # On Windows, newer torch releases can fail to load c10.dll (seen on the
   # GitHub Actions windows-latest image), so pin the pair actinet uses.  Python

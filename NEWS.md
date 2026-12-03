@@ -12,6 +12,9 @@
   broke `asleep` with "numpy.dtype size changed".
 * On Windows with Python 3.9 or later, `torch` is pinned to 2.8.0 (and
   `torchvision` to 0.23.0), as newer `torch` releases failed to load there.
+* `actipy` (>= 3.8) and `stepcount` (>= 3.20) are now required, so uv does not
+  fall back to old releases: with `actipy` 1.1.0, calibration failed on
+  Windows with a `PermissionError` on a temporary file.
 
 # asleep 0.4.0
 

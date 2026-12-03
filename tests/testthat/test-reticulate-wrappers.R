@@ -43,10 +43,11 @@ testthat::test_that(".onLoad declares Python requirements through reticulate", {
 
   testthat::expect_true(out)
   testthat::expect_equal(
-    calls$packages[1:5],
+    calls$packages[1:7],
     c(
       "asleep @ git+https://github.com/OxWearables/asleep@d53f5510608ca41a0fdee09b828f39508e8f68f8",
-      "argparse", "numpy<2", "pandas", "importlib"
+      "argparse", "numpy<2", "pandas", "importlib",
+      "actipy>=3.8", "stepcount>=3.20"
     )
   )
   testthat::expect_equal(calls$python_version, "3.8")
