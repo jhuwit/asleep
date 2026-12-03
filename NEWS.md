@@ -4,6 +4,21 @@
   memory, and writes the CSV in chunks (`chunk_size`, default 1e6 rows), so
   writing a data frame for `asleep()` no longer needs a full character copy of
   every time. The file written is identical to before.
+* `py_require_asleep()` (run when the package loads) now installs the `asleep`
+  Python module from GitHub at commit `d53f551`, which filters CSV input at
+  15 Hz like device files (OxWearables/asleep#81).  Before, a data frame or
+  CSV gave different sleep estimates than the same recording as a device
+  file.  The fix is not yet on PyPI; installing it needs `git`.
+* `py_require_asleep()` has a `python_version` argument, which defaults to the
+  `ASLEEP_PYTHON_VERSION` environment variable, or 3.8.  Python 3.8 to 3.10
+  work; `asleep`'s dependencies do not install on 3.11 or later.
+* `numpy` is now required to be below 2: on Python 3.9 and 3.10, `numpy` 2
+  broke `asleep` with "numpy.dtype size changed".
+* On Windows with Python 3.9 or later, `torch` is pinned to 2.8.0 (and
+  `torchvision` to 0.23.0), as newer `torch` releases failed to load there.
+* `actipy` (>= 3.8) and `stepcount` (>= 3.20) are now required, so uv does not
+  fall back to old releases: with `actipy` 1.1.0, calibration failed on
+  Windows with a `PermissionError` on a temporary file.
 
 # asleep 0.4.0
 

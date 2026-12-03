@@ -18,17 +18,22 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - {os: macos-latest,   r: 'release', python: '3.12'}
-          - {os: windows-latest, r: 'release', python: '3.12'}
-          - {os: ubuntu-latest,  r: 'devel',   python: '3.12', http-user-agent: 'release'}
-          - {os: ubuntu-latest,  r: 'release', python: '3.12'}
-          # Python 3.8 builds exist only for older runner images
+          # `python` is the version reticulate's environment for asleep uses
+          # (ASLEEP_PYTHON_VERSION); asleep's dependencies do not install on
+          # Python 3.11 or later.
+          - {os: macos-latest,   r: 'release', python: '3.8'}
           - {os: windows-latest, r: 'release', python: '3.8'}
-          - {os: ubuntu-24.04,   r: 'release', python: '3.8'}
+          - {os: ubuntu-latest,  r: 'devel',   python: '3.8', http-user-agent: 'release'}
+          - {os: ubuntu-latest,  r: 'release', python: '3.8'}
+          - {os: ubuntu-latest,  r: 'release', python: '3.9'}
+          - {os: macos-latest,   r: 'release', python: '3.10'}
+          - {os: windows-latest, r: 'release', python: '3.10'}
+          - {os: ubuntu-latest,  r: 'release', python: '3.10'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      ASLEEP_PYTHON_VERSION: ${{ matrix.config.python }}
 
     steps:
       - uses: actions/checkout@v4
@@ -46,9 +51,11 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
 
+      # reticulate installs the Python asleep uses with uv; this one is only
+      # the system Python
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.config.python }}
+          python-version: '3.12'
 
       - uses: r-lib/actions/check-r-package@v2
         with:
