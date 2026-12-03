@@ -1,3 +1,11 @@
+# asleep (development version)
+
+* `py_require_asleep()` (run when the package loads) now installs the `asleep`
+  Python module from GitHub at commit `d53f551`, which filters CSV input at
+  15 Hz like device files (OxWearables/asleep#81).  Before, a data frame or
+  CSV gave different sleep estimates than the same recording as a device
+  file.  The fix is not yet on PyPI; installing it needs `git`.
+
 # asleep 0.4.0
 
 * Now requires the `asleep` Python module version 0.5.0 or higher (from PyPI).

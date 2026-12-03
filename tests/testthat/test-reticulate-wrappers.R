@@ -44,7 +44,7 @@ testthat::test_that(".onLoad declares Python requirements through reticulate", {
   testthat::expect_equal(
     calls$packages,
     c(
-      "asleep>=0.5.0",
+      "asleep @ git+https://github.com/OxWearables/asleep@d53f5510608ca41a0fdee09b828f39508e8f68f8",
       "argparse", "numpy", "pandas", "importlib"
     )
   )

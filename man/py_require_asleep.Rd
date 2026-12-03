@@ -13,5 +13,7 @@ py_require_asleep(...)
 A logical value indicating whether the package is available.
 }
 \description{
-Command for \code{py_require} for \code{asleep}
+Declares the Python requirements for \code{asleep}.  The \code{asleep} module is
+installed from GitHub at commit \code{d53f551}, which fixes the low-pass filter
+used for CSV input (the fix is not yet in a PyPI release); this needs \code{git}.
 }
