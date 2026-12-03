@@ -1,5 +1,9 @@
-# asleep (development version)
+# asleep 0.4.1
 
+* `sl_write_csv()` formats times about five times faster with much less
+  memory, and writes the CSV in chunks (`chunk_size`, default 1e6 rows), so
+  writing a data frame for `asleep()` no longer needs a full character copy of
+  every time. The file written is identical to before.
 * `py_require_asleep()` (run when the package loads) now installs the `asleep`
   Python module from GitHub at commit `d53f551`, which filters CSV input at
   15 Hz like device files (OxWearables/asleep#81).  Before, a data frame or
