@@ -30,7 +30,7 @@ testthat::test_that("get_sslnet delegates to the asleep sslmodel", {
 testthat::test_that(".onLoad declares Python requirements through reticulate", {
   calls = new.env(parent = emptyenv())
   testthat::local_mocked_bindings(
-    py_require = function(packages, python_version) {
+    py_require = function(packages, python_version, ...) {
       calls$packages = packages
       calls$python_version = python_version
       TRUE
@@ -38,6 +38,7 @@ testthat::test_that(".onLoad declares Python requirements through reticulate", {
     .package = "reticulate"
   )
 
+  withr::local_envvar(ASLEEP_PYTHON_VERSION = NA)
   out = asleep:::.onLoad("lib", "asleep")
 
   testthat::expect_true(out)
@@ -45,10 +46,32 @@ testthat::test_that(".onLoad declares Python requirements through reticulate", {
     calls$packages,
     c(
       "asleep @ git+https://github.com/OxWearables/asleep@d53f5510608ca41a0fdee09b828f39508e8f68f8",
-      "argparse", "numpy", "pandas", "importlib"
+      "argparse", "numpy<2", "pandas", "importlib"
     )
   )
   testthat::expect_equal(calls$python_version, "3.8")
+})
+
+testthat::test_that("py_require_asleep takes the Python version from the environment", {
+  calls = new.env(parent = emptyenv())
+  testthat::local_mocked_bindings(
+    py_require = function(packages, python_version, ...) {
+      calls$python_version = python_version
+      TRUE
+    },
+    .package = "reticulate"
+  )
+
+  withr::local_envvar(ASLEEP_PYTHON_VERSION = "3.9")
+  py_require_asleep()
+  testthat::expect_equal(calls$python_version, "3.9")
+
+  withr::local_envvar(ASLEEP_PYTHON_VERSION = "")
+  py_require_asleep()
+  testthat::expect_equal(calls$python_version, "3.8")
+
+  py_require_asleep(python_version = "3.10")
+  testthat::expect_equal(calls$python_version, "3.10")
 })
 
 testthat::test_that("module version helpers report installed packages", {

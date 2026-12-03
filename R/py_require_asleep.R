@@ -13,15 +13,26 @@ asleep_requirement = function(sha = asleep_sha) {
 #' installed from GitHub at commit `d53f551`, which fixes the low-pass filter
 #' used for CSV input (the fix is not yet in a PyPI release); this needs `git`.
 #'
-#' @param ... arguments to pass to [reticulate::py_require()]
+#' @param python_version the Python version to use.  Defaults to the
+#' `ASLEEP_PYTHON_VERSION` environment variable, or `"3.8"` if it is not set.
+#' `asleep` works on Python 3.8 to 3.10; its dependencies do not install on
+#' Python 3.11 or later.  `numpy` is kept below 2, as the compiled dependencies
+#' `asleep` gets on Python 3.9 and 3.10 do not work with `numpy` 2.
+#' @param ... further arguments to pass to [reticulate::py_require()]
 #'
 #' @returns A logical value indicating whether the package is available.
 #' @export
-py_require_asleep = function(...) {
+py_require_asleep = function(
+    python_version = Sys.getenv("ASLEEP_PYTHON_VERSION", "3.8"),
+    ...) {
+  if (!nzchar(python_version)) {
+    python_version = "3.8"
+  }
   reticulate::py_require(
     c(
       asleep_requirement(),
-      "argparse", "numpy", "pandas", "importlib"
+      "argparse", "numpy<2", "pandas", "importlib"
     ),
-    python_version = "3.8")
+    python_version = python_version,
+    ...)
 }

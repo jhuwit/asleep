@@ -31,7 +31,7 @@ The goal of `asleep` is to wrap up the https://github.com/OxWearables/asleep alg
 ## Install `asleep` Python Module
 
 See https://github.com/OxWearables/asleep?tab=readme-ov-file#install for how to install the `asleep` python module.
-The package requires the `asleep` Python module at GitHub commit [`d53f551`](https://github.com/OxWearables/asleep/commit/d53f5510608ca41a0fdee09b828f39508e8f68f8), which fixes the low-pass filter used for CSV input ([OxWearables/asleep#81](https://github.com/OxWearables/asleep/pull/81)); the fix is not yet in a PyPI release, so installing it needs `git`.  When the package is loaded, it declares these requirements with `reticulate::py_require()` (see `py_require_asleep()`), so `reticulate` will set up an environment automatically if one is not already configured.
+The package requires the `asleep` Python module at GitHub commit [`d53f551`](https://github.com/OxWearables/asleep/commit/d53f5510608ca41a0fdee09b828f39508e8f68f8), which fixes the low-pass filter used for CSV input ([OxWearables/asleep#81](https://github.com/OxWearables/asleep/pull/81)); the fix is not yet in a PyPI release, so installing it needs `git`.  It uses Python 3.8 by default; set the `ASLEEP_PYTHON_VERSION` environment variable (or use `py_require_asleep(python_version = )`) to use Python 3.9 or 3.10.  Python 3.11 and later do not work, as `asleep`'s dependencies do not install there.  When the package is loaded, it declares these requirements with `reticulate::py_require()` (see `py_require_asleep()`), so `reticulate` will set up an environment automatically if one is not already configured.
 
 In `R`, you can do this via:
 
@@ -40,7 +40,7 @@ envname = "asleep"
 reticulate::conda_create(envname = envname, 
                          python_version = "3.8")
 reticulate::use_condaenv(envname)
-reticulate::py_install(c("git+https://github.com/OxWearables/asleep@d53f5510608ca41a0fdee09b828f39508e8f68f8", "argparse", "numpy", "pandas"), 
+reticulate::py_install(c("git+https://github.com/OxWearables/asleep@d53f5510608ca41a0fdee09b828f39508e8f68f8", "argparse", "numpy<2", "pandas"), 
                        envname = envname,
                        method = "conda",
                        python_version = "3.8",

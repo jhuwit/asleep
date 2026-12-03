@@ -5,6 +5,11 @@
   15 Hz like device files (OxWearables/asleep#81).  Before, a data frame or
   CSV gave different sleep estimates than the same recording as a device
   file.  The fix is not yet on PyPI; installing it needs `git`.
+* `py_require_asleep()` has a `python_version` argument, which defaults to the
+  `ASLEEP_PYTHON_VERSION` environment variable, or 3.8.  Python 3.8 to 3.10
+  work; `asleep`'s dependencies do not install on 3.11 or later.
+* `numpy` is now required to be below 2: on Python 3.9 and 3.10, `numpy` 2
+  broke `asleep` with "numpy.dtype size changed".
 
 # asleep 0.4.0
 

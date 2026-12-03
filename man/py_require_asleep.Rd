@@ -4,10 +4,19 @@
 \alias{py_require_asleep}
 \title{Command for \code{py_require} for \code{asleep}}
 \usage{
-py_require_asleep(...)
+py_require_asleep(
+  python_version = Sys.getenv("ASLEEP_PYTHON_VERSION", "3.8"),
+  ...
+)
 }
 \arguments{
-\item{...}{arguments to pass to \code{\link[reticulate:py_require]{reticulate::py_require()}}}
+\item{python_version}{the Python version to use.  Defaults to the
+\code{ASLEEP_PYTHON_VERSION} environment variable, or \code{"3.8"} if it is not set.
+\code{asleep} works on Python 3.8 to 3.10; its dependencies do not install on
+Python 3.11 or later.  \code{numpy} is kept below 2, as the compiled dependencies
+\code{asleep} gets on Python 3.9 and 3.10 do not work with \code{numpy} 2.}
+
+\item{...}{further arguments to pass to \code{\link[reticulate:py_require]{reticulate::py_require()}}}
 }
 \value{
 A logical value indicating whether the package is available.
