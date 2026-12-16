@@ -1,6 +1,6 @@
 # Changelog
 
-## asleep 0.4.3
+## asleep 0.5.0
 
 - [`py_require_asleep()`](https://jhuwit.github.io/asleep/reference/py_require_asleep.md)
   now installs the `asleep` Python module (\>= 0.5.1) from PyPI instead
@@ -16,7 +16,16 @@
   (e.g. [`reticulate::use_condaenv()`](https://rstudio.github.io/reticulate/reference/use_python.html)
   or `RETICULATE_PYTHON`), so such an environment could hold an older
   `asleep` that filters CSV and `data.frame` input differently from
-  device files.
+  device files. If the module is not installed at all, the error now
+  says so.
+- [`sl_write_csv()`](https://jhuwit.github.io/asleep/reference/sl_rename_data.md)
+  no longer spends about 4 seconds per chunk building a table of every
+  possible 6-digit fraction of a second; it formats only the fractions
+  in the data.
+- [`asleep()`](https://jhuwit.github.io/asleep/reference/asleep.md)
+  checks `time_shift` and `min_wear_hours` before starting Python.
+- Tests no longer start Python on CRAN, and the slowest tests are
+  smaller there.
 
 ## asleep 0.4.2
 

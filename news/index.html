@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">asleep</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,11 +33,16 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.4.3" id="asleep-043">asleep 0.4.3<a class="anchor" aria-label="anchor" href="#asleep-043"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.5.0" id="asleep-050">asleep 0.5.0<a class="anchor" aria-label="anchor" href="#asleep-050"></a></h2>
 <ul><li>
 <code><a href="../reference/py_require_asleep.html">py_require_asleep()</a></code> now installs the <code>asleep</code> Python module (&gt;= 0.5.1) from PyPI instead of from GitHub commit <code>d53f551</code>. <code>asleep</code> 0.5.1 is the first release with the CSV 15 Hz filter fix (OxWearables/asleep#81), so <code>git</code> is no longer needed.</li>
 <li>
-<code><a href="../reference/asleep.html">asleep()</a></code> and <code><a href="../reference/sl_read.html">sl_read()</a></code> now stop with an error if the <code>asleep</code> Python module is older than 0.5.1. <code><a href="../reference/py_require_asleep.html">py_require_asleep()</a></code> has no effect when you choose your own environment (e.g. <code><a href="https://rstudio.github.io/reticulate/reference/use_python.html" class="external-link">reticulate::use_condaenv()</a></code> or <code>RETICULATE_PYTHON</code>), so such an environment could hold an older <code>asleep</code> that filters CSV and <code>data.frame</code> input differently from device files.</li>
+<code><a href="../reference/asleep.html">asleep()</a></code> and <code><a href="../reference/sl_read.html">sl_read()</a></code> now stop with an error if the <code>asleep</code> Python module is older than 0.5.1. <code><a href="../reference/py_require_asleep.html">py_require_asleep()</a></code> has no effect when you choose your own environment (e.g. <code><a href="https://rstudio.github.io/reticulate/reference/use_python.html" class="external-link">reticulate::use_condaenv()</a></code> or <code>RETICULATE_PYTHON</code>), so such an environment could hold an older <code>asleep</code> that filters CSV and <code>data.frame</code> input differently from device files. If the module is not installed at all, the error now says so.</li>
+<li>
+<code><a href="../reference/sl_rename_data.html">sl_write_csv()</a></code> no longer spends about 4 seconds per chunk building a table of every possible 6-digit fraction of a second; it formats only the fractions in the data.</li>
+<li>
+<code><a href="../reference/asleep.html">asleep()</a></code> checks <code>time_shift</code> and <code>min_wear_hours</code> before starting Python.</li>
+<li>Tests no longer start Python on CRAN, and the slowest tests are smaller there.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.2" id="asleep-042">asleep 0.4.2<a class="anchor" aria-label="anchor" href="#asleep-042"></a></h2>
