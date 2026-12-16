@@ -1,9 +1,9 @@
 # Command for `py_require` for `asleep`
 
-Declares the Python requirements for `asleep`. The `asleep` module is
-installed from GitHub at commit `d53f551`, which fixes the low-pass
-filter used for CSV input (the fix is not yet in a PyPI release); this
-needs `git`.
+Declares the Python requirements for `asleep`. The `asleep` module
+version 0.5.1 or later is installed from PyPI; 0.5.1 is the first
+release that filters CSV input with the same low-pass filter as device
+files.
 
 ## Usage
 

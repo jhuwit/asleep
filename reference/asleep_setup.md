@@ -31,6 +31,6 @@ available.
   if (have_asleep()) {
      asleep_version()
   }
-#> [1] "0.5.0"
+#> [1] "0.5.1"
 # }
 ```

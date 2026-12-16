@@ -1,5 +1,23 @@
 # Changelog
 
+## asleep 0.4.3
+
+- [`py_require_asleep()`](https://jhuwit.github.io/asleep/reference/py_require_asleep.md)
+  now installs the `asleep` Python module (\>= 0.5.1) from PyPI instead
+  of from GitHub commit `d53f551`. `asleep` 0.5.1 is the first release
+  with the CSV 15 Hz filter fix (OxWearables/asleep#81), so `git` is no
+  longer needed.
+- [`asleep()`](https://jhuwit.github.io/asleep/reference/asleep.md) and
+  [`sl_read()`](https://jhuwit.github.io/asleep/reference/sl_read.md)
+  now stop with an error if the `asleep` Python module is older than
+  0.5.1.
+  [`py_require_asleep()`](https://jhuwit.github.io/asleep/reference/py_require_asleep.md)
+  has no effect when you choose your own environment
+  (e.g. [`reticulate::use_condaenv()`](https://rstudio.github.io/reticulate/reference/use_python.html)
+  or `RETICULATE_PYTHON`), so such an environment could hold an older
+  `asleep` that filters CSV and `data.frame` input differently from
+  device files.
+
 ## asleep 0.4.2
 
 - [`py_require_asleep()`](https://jhuwit.github.io/asleep/reference/py_require_asleep.md)
