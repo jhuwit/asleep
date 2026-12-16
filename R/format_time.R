@@ -50,11 +50,14 @@ format_time_fast = function(x, digits = 3L) {
   seconds = k %/% scale
   seconds_table = sprintf("%02d", 0:61)
   if (digits > 0L) {
-    fraction = k - seconds * scale
-    fraction_table = paste0(".", formatC(seq_len(scale) - 1L, width = digits,
+    fraction = as.integer(k - seconds * scale)
+    # format only the fractions that occur: a table of all 10^digits of them
+    # takes seconds to build at digits = 6, on every call (every CSV chunk)
+    unique_fraction = unique(fraction)
+    fraction_table = paste0(".", formatC(unique_fraction, width = digits,
                                          flag = "0", format = "d"))
     out[ok] = paste0(prefix[index], seconds_table[seconds + 1L],
-                     fraction_table[fraction + 1L])
+                     fraction_table[match(fraction, unique_fraction)])
   } else {
     out[ok] = paste0(prefix[index], seconds_table[seconds + 1L])
   }

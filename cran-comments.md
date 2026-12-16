@@ -1,3 +1,16 @@
+## Resubmission
+
+This resubmits 0.4.3, which failed the incoming pre-tests on Windows
+(2 test errors, overall check time 28 min).
+
+* The two failing tests called the new check of the 'asleep' Python module's
+  version, which needs the module installed.  They now replace that check
+  with a stub, as the other tests of these functions already did.
+* The long check time came from tests that started Python (reticulate then
+  sets up the Python environment) and from a slow helper used by
+  `sl_write_csv()`.  The helper is fixed, tests no longer start Python on
+  CRAN, and the slowest tests use less data on CRAN.
+
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note

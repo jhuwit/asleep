@@ -126,6 +126,7 @@ testthat::test_that("sl_read uses top-level and nested read functions", {
   }
 
   testthat::local_mocked_bindings(
+    check_asleep_version = function(...) invisible("0.5.1"),
     asleep_base = function() list(read = fake_read),
     .package = "asleep"
   )
@@ -149,6 +150,7 @@ testthat::test_that("sl_read validates file and resampling inputs", {
   writeLines("time,x,y,z\n2024-01-01 00:00:00,1,2,3", input)
 
   testthat::local_mocked_bindings(
+    check_asleep_version = function(...) invisible("0.5.1"),
     asleep_base = function() {
       list(read = function(filepath, resample_hz) list(data.frame(), list()))
     },

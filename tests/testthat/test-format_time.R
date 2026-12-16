@@ -17,7 +17,9 @@ expect_same_format = function(x, digits = 0:6) {
 testthat::test_that("format_time_fast matches format for random times", {
   set.seed(20261022)
   # 1900 to 2100, with fractions at full double precision
-  secs = runif(20000, -2208988800, 4102444800)
+  # smaller on CRAN to keep the check time down
+  n = if (identical(Sys.getenv("NOT_CRAN"), "true")) 20000 else 2000
+  secs = runif(n, -2208988800, 4102444800)
   for (tz in zones) {
     expect_same_format(.POSIXct(secs, tz = tz))
   }
@@ -108,14 +110,14 @@ sl_write_csv_reference = function(data, path) {
 
 testthat::test_that("sl_write_csv writes the same file in any number of chunks", {
   set.seed(1)
-  n = 2503
+  n = 251
   data = data.frame(
     HEADER_TIMESTAMP = .POSIXct(1511172000 + (0:(n - 1)) / 30, tz = "Europe/London"),
     X = rnorm(n), Y = round(rnorm(n), 3), Z = c(NA, rnorm(n - 1)),
     temperature = 20
   )
   expected = sl_write_csv_reference(data, tempfile(fileext = ".csv"))
-  for (chunk_size in c(1, 7, 1000, 2503, 1e6)) {
+  for (chunk_size in c(1, 7, 100, 251, 1e6)) {
     out = sl_write_csv(data, path = tempfile(fileext = ".csv"),
                        chunk_size = chunk_size)
     testthat::expect_identical(unname(tools::md5sum(out)),

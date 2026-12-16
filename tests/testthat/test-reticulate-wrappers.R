@@ -212,6 +212,7 @@ testthat::test_that("asleep() stops before running the model with an old asleep"
 })
 
 testthat::test_that("the installed asleep Python module is 0.5.1 or later", {
+  testthat::skip_on_cran()
   testthat::skip_if_not(asleep::have_asleep(), "asleep is not installed")
   testthat::expect_silent(asleep:::check_asleep_version())
 })
@@ -229,4 +230,18 @@ testthat::test_that("sl_read() stops with an old asleep", {
   file = withr::local_tempfile(fileext = ".csv")
   writeLines("time,x,y,z", file)
   testthat::expect_error(asleep::sl_read(file), "or later is needed")
+})
+
+testthat::test_that("check_asleep_version explains a missing asleep module", {
+  testthat::local_mocked_bindings(
+    py_exe = function(...) "/path/to/python",
+    import = function(module, ...) {
+      list(version = function(name) stop("No package metadata was found"))
+    },
+    .package = "reticulate"
+  )
+  testthat::expect_error(
+    asleep:::check_asleep_version(),
+    "asleep Python module is not installed"
+  )
 })
