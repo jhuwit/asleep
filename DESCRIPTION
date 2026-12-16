@@ -1,6 +1,6 @@
 Package: asleep
 Title: Estimate Sleep from 'Accelerometry' Data
-Version: 0.4.3
+Version: 0.5.0
 Authors@R: 
     person(given = "John",
            family = "Muschelli",

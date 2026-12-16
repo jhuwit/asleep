@@ -1,4 +1,6 @@
 testthat::test_that("reading in a file works", {
+  # starting Python makes reticulate/uv build the full environment
+  testthat::skip_on_cran()
   file = system.file("extdata/example_sleep.csv.gz", package = "asleep")
   if (suppressWarnings(asleep_check())) {
     out = sl_read(file)

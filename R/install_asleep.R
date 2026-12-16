@@ -57,7 +57,19 @@ asleep_min_version = "0.5.1"
 
 installed_asleep_version = function() {
   metadata = reticulate::import("importlib.metadata")
-  metadata$version("asleep")
+  tryCatch(
+    metadata$version("asleep"),
+    error = function(e) {
+      stop(
+        "The asleep Python module is not installed in the Python ",
+        "environment reticulate uses (", reticulate::py_exe(), ").  ",
+        "Install it with reticulate::py_install(\"asleep>=",
+        asleep_min_version, "\", pip = TRUE), or let reticulate manage ",
+        "the environment with py_require_asleep().",
+        call. = FALSE
+      )
+    }
+  )
 }
 
 check_asleep_version = function(min_version = asleep_min_version) {

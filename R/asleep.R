@@ -212,16 +212,17 @@ asleep = function(
   wear_duration_H = NULL
   rm(list = c("wear_duration_H"))
 
+  # check arguments before anything starts Python
+  assertthat::assert_that(
+    assertthat::is.string(time_shift),
+    assertthat::is.count(min_wear_hours)
+  )
+
   try({
     hc = reticulate::import("hydra.core")
     hc_inst = hc$global_hydra$GlobalHydra$instance()
     hc_inst$clear()
   }, silent = TRUE)
-
-  assertthat::assert_that(
-    assertthat::is.string(time_shift),
-    assertthat::is.count(min_wear_hours)
-  )
   # fail before writing data to CSV if the loaded asleep is too old
   check_asleep_version()
   min_wear = as.integer(min_wear_hours)
