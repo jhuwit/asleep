@@ -28,6 +28,7 @@ sl_read = function(
     keep_pandas = FALSE
 ) {
   on.exit(cleanup_uv_lock_files(), add = TRUE)
+  check_asleep_version()
 
   if (keep_pandas) {
     sc = asleep_base_noconvert()

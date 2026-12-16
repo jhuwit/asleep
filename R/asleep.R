@@ -222,6 +222,8 @@ asleep = function(
     assertthat::is.string(time_shift),
     assertthat::is.count(min_wear_hours)
   )
+  # fail before writing data to CSV if the loaded asleep is too old
+  check_asleep_version()
   min_wear = as.integer(min_wear_hours)
   if (is.null(outdir)) {
     outdir = tempfile()
