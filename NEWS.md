@@ -1,4 +1,4 @@
-# asleep 0.4.3
+# asleep 0.5.0
 
 * `py_require_asleep()` now installs the `asleep` Python module (>= 0.5.1)
   from PyPI instead of from GitHub commit `d53f551`.  `asleep` 0.5.1 is the

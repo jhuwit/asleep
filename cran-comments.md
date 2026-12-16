@@ -1,7 +1,8 @@
 ## Resubmission
 
-This resubmits 0.4.3, which failed the incoming pre-tests on Windows
-(2 test errors, overall check time 28 min).
+This is version 0.5.0.  It replaces 0.4.3, which failed the incoming
+pre-tests on Windows (2 test errors, overall check time 28 min).  The version
+now follows the 0.5 series of the 'asleep' Python module it requires.
 
 * The two failing tests called the new check of the 'asleep' Python module's
   version, which needs the module installed.  They now replace that check
@@ -22,7 +23,7 @@ This resubmits 0.4.3, which failed the incoming pre-tests on Windows
 
 ## Changes in this version
 
-This version follows 0.4.0 on CRAN (0.4.1 and 0.4.2 were not submitted).
+This version follows 0.4.0 on CRAN (0.4.1 and 0.4.2 were not submitted, and 0.4.3 did not pass the pre-tests).
 
 * The 'asleep' Python module (>= 0.5.1) is now installed from PyPI; it fixes
   the low-pass filter used for CSV input, so a data frame gives the same
