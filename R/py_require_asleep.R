@@ -1,10 +1,7 @@
-# The CSV/pickle low-pass filter fix (OxWearables/asleep#81) is merged but
-# not yet released on PyPI (0.5.0 does not have it), so install asleep from
-# the commit that fixed it.  Go back to "asleep>=<next release>" once it is
-# on PyPI.
-asleep_sha = "d53f5510608ca41a0fdee09b828f39508e8f68f8"
-asleep_requirement = function(sha = asleep_sha) {
-  paste0("asleep @ git+https://github.com/OxWearables/asleep@", sha)
+# asleep 0.5.1 is the first PyPI release with the CSV/pickle low-pass filter
+# fix (OxWearables/asleep#81).
+asleep_requirement = function() {
+  "asleep>=0.5.1"
 }
 
 asleep_python_packages = function(python_version = "3.8",
@@ -33,9 +30,9 @@ asleep_python_packages = function(python_version = "3.8",
 
 #' Command for `py_require` for `asleep`
 #'
-#' Declares the Python requirements for `asleep`.  The `asleep` module is
-#' installed from GitHub at commit `d53f551`, which fixes the low-pass filter
-#' used for CSV input (the fix is not yet in a PyPI release); this needs `git`.
+#' Declares the Python requirements for `asleep`.  The `asleep` module
+#' version 0.5.1 or later is installed from PyPI; 0.5.1 is the first release
+#' that filters CSV input with the same low-pass filter as device files.
 #'
 #' @param python_version the Python version to use.  Defaults to the
 #' `ASLEEP_PYTHON_VERSION` environment variable, or `"3.8"` if it is not set.

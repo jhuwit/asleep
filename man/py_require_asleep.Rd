@@ -24,7 +24,7 @@ releases can fail to load.}
 A logical value indicating whether the package is available.
 }
 \description{
-Declares the Python requirements for \code{asleep}.  The \code{asleep} module is
-installed from GitHub at commit \code{d53f551}, which fixes the low-pass filter
-used for CSV input (the fix is not yet in a PyPI release); this needs \code{git}.
+Declares the Python requirements for \code{asleep}.  The \code{asleep} module
+version 0.5.1 or later is installed from PyPI; 0.5.1 is the first release
+that filters CSV input with the same low-pass filter as device files.
 }

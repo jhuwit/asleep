@@ -199,6 +199,7 @@ testthat::test_that("asleep completes with cached model assets without internet 
 
   testthat::local_mocked_bindings(
     sl_download_models = function(force_download = FALSE) NULL,
+    check_asleep_version = function(...) invisible("0.5.1"),
     .package = "asleep"
   )
   testthat::local_mocked_bindings(

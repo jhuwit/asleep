@@ -45,7 +45,7 @@ testthat::test_that(".onLoad declares Python requirements through reticulate", {
   testthat::expect_equal(
     calls$packages[1:7],
     c(
-      "asleep @ git+https://github.com/OxWearables/asleep@d53f5510608ca41a0fdee09b828f39508e8f68f8",
+      "asleep>=0.5.1",
       "argparse", "numpy<2", "pandas", "importlib",
       "actipy>=3.8", "stepcount>=3.20"
     )
@@ -155,4 +155,78 @@ testthat::test_that("py_asleep runs in a child process with supplied Python setu
   testthat::expect_true(calls$show)
   testthat::expect_equal(result$file, "input.csv")
   testthat::expect_false(result$verbose)
+})
+
+testthat::test_that("check_asleep_version rejects asleep older than 0.5.1", {
+  testthat::local_mocked_bindings(
+    installed_asleep_version = function() "0.5.0",
+    .package = "asleep"
+  )
+  testthat::local_mocked_bindings(
+    py_exe = function(...) "/path/to/python",
+    .package = "reticulate"
+  )
+  testthat::expect_error(
+    asleep:::check_asleep_version(),
+    "version 0.5.0, but version 0.5.1 or later is needed"
+  )
+})
+
+testthat::test_that("check_asleep_version accepts asleep 0.5.1 and later", {
+  for (version in c("0.5.1", "0.5.2", "0.6.0", "1.0.0", "0.5.1.dev0")) {
+    testthat::local_mocked_bindings(
+      installed_asleep_version = function() version,
+      .package = "asleep"
+    )
+    testthat::expect_equal(asleep:::check_asleep_version(), version)
+  }
+})
+
+testthat::test_that("check_asleep_version rejects old and unparseable versions", {
+  testthat::local_mocked_bindings(
+    py_exe = function(...) "/path/to/python",
+    .package = "reticulate"
+  )
+  for (version in c("0.4.18", "0.5.0", "unknown")) {
+    testthat::local_mocked_bindings(
+      installed_asleep_version = function() version,
+      .package = "asleep"
+    )
+    testthat::expect_error(asleep:::check_asleep_version(), "or later is needed")
+  }
+})
+
+testthat::test_that("asleep() stops before running the model with an old asleep", {
+  testthat::local_mocked_bindings(
+    installed_asleep_version = function() "0.5.0",
+    .package = "asleep"
+  )
+  testthat::local_mocked_bindings(
+    py_exe = function(...) "/path/to/python",
+    import = function(...) stop("the model should not be loaded"),
+    .package = "reticulate"
+  )
+  file = withr::local_tempfile(fileext = ".csv")
+  writeLines("time,x,y,z", file)
+  testthat::expect_error(asleep::asleep(file), "or later is needed")
+})
+
+testthat::test_that("the installed asleep Python module is 0.5.1 or later", {
+  testthat::skip_if_not(asleep::have_asleep(), "asleep is not installed")
+  testthat::expect_silent(asleep:::check_asleep_version())
+})
+
+testthat::test_that("sl_read() stops with an old asleep", {
+  testthat::local_mocked_bindings(
+    installed_asleep_version = function() "0.5.0",
+    .package = "asleep"
+  )
+  testthat::local_mocked_bindings(
+    py_exe = function(...) "/path/to/python",
+    import = function(...) stop("asleep should not be imported"),
+    .package = "reticulate"
+  )
+  file = withr::local_tempfile(fileext = ".csv")
+  writeLines("time,x,y,z", file)
+  testthat::expect_error(asleep::sl_read(file), "or later is needed")
 })
